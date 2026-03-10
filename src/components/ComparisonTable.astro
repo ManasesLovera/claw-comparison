@@ -30,7 +30,7 @@ const toneClass = (tone?: CellTone) => (tone && tone !== "default" ? `tone-${ton
           <th>{pageCopy.featureColumn[locale]}</th>
           {
             tools.map((tool) => (
-              <th>
+              <th data-tool-id={tool.id}>
                 <div class="tool-head">
                   <span class="tool-head__dot" style={`background:${tool.color}`}></span>
                   <span>{tool.name}</span>
@@ -55,8 +55,8 @@ const toneClass = (tone?: CellTone) => (tone && tone !== "default" ? `tone-${ton
                     <strong>{row.feature[locale]}</strong>
                     {row.description ? <span>{row.description[locale]}</span> : null}
                   </td>
-                  {row.cells.map((cell) => (
-                    <td>
+                  {row.cells.map((cell, index) => (
+                    <td data-tool-id={tools[index]?.id}>
                       {cell.kind === "tag" ? (
                         <span class={`comparison-tag ${toneClass(cell.tone)}`}>{cell.value[locale]}</span>
                       ) : (

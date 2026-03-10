@@ -18,7 +18,7 @@ const { locale } = Astro.props;
       }
 
       return (
-        <article class="summary-card" style={`--tool-color:${tool.color}`}>
+        <article class="summary-card" style={`--tool-color:${tool.color}`} data-tool-id={tool.id}>
           <p class="summary-card__badge">{card.badge[locale]}</p>
           <h2>{tool.name}</h2>
           <p class="summary-card__body">{card.description[locale]}</p>

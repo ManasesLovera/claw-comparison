@@ -1,5 +1,6 @@
 ---
 import ComparisonTable from "./ComparisonTable.astro";
+import FrameworkFilter from "./FrameworkFilter.astro";
 import Hero from "./Hero.astro";
 import Legend from "./Legend.astro";
 import SummaryCards from "./SummaryCards.astro";
@@ -16,6 +17,7 @@ const { locale } = Astro.props;
 <main class="page-shell">
   <TopBar locale={locale} />
   <Hero locale={locale} />
+  <FrameworkFilter locale={locale} />
   <Legend locale={locale} />
   <ComparisonTable locale={locale} />
   <SummaryCards locale={locale} />

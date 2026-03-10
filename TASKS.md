@@ -17,7 +17,7 @@ I will update it whenever I complete, start, or re-scope work related to these t
 | Footer Readability Layout | `Completed` | Reworked the footer into a vertical stacked layout and simplified the author line to use a GitHub icon link instead of a raw URL line. |
 | Build Verification | `Completed` | Verified the Astro app builds successfully with `ASTRO_TELEMETRY_DISABLED=1 npm run build`. |
 | Phase 3 i18n Hardening | `Completed` | Polished the route-based bilingual experience, fixed locale rendering issues, and tightened locale persistence behavior. |
-| Framework Filter | `To Do` | Add a `*claw` filter section where all frameworks are selected by default and only selected frameworks remain visible in legend, table, and summary cards. |
+| Framework Filter | `Completed` | Added a `*claw` filter section with all frameworks selected by default and client-side filtering for the legend, table, and summary cards. |
 | Locale Persistence UX | `Completed` | Improved locale persistence and root-page behavior so returning users land in their preferred language more predictably. |
 | Accessibility Pass | `To Do` | Improve ARIA, keyboard behavior, status semantics, and overall accessibility for controls and comparison content. |
 | CSS Cleanup | `To Do` | Continue reducing styling duplication, remove leftover rough edges from migration, and organize component styling more cleanly. |

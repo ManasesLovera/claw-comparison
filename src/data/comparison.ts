@@ -67,6 +67,26 @@ export const pageCopy = {
     es: "Si = Soportado | Parcial = Experimental o limitado | No = No soportado",
     en: "Yes = Supported | Partial = Experimental or limited | No = Not supported",
   },
+  filterTitle: {
+    es: "Filtrar frameworks",
+    en: "Filter frameworks",
+  },
+  filterDescription: {
+    es: "Todos estan seleccionados por defecto. Quita los que no quieras ver.",
+    en: "All frameworks are selected by default. Remove any you do not want to see.",
+  },
+  filterSelectAll: {
+    es: "Seleccionar todos",
+    en: "Select all",
+  },
+  filterClearAll: {
+    es: "Limpiar",
+    en: "Clear",
+  },
+  filterReset: {
+    es: "Restaurar",
+    en: "Reset",
+  },
   madeBy: {
     es: "Hecho por",
     en: "Made by",

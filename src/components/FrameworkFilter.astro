@@ -1,0 +1,108 @@
+---
+import { pageCopy, tools, type Locale } from "../data/comparison";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section class="framework-filter" data-framework-filter>
+  <div class="framework-filter__header">
+    <div>
+      <p class="framework-filter__eyebrow">{pageCopy.filterTitle[locale]}</p>
+      <p class="framework-filter__description">{pageCopy.filterDescription[locale]}</p>
+    </div>
+
+    <div class="framework-filter__actions">
+      <button type="button" class="filter-action" data-filter-action="all">
+        {pageCopy.filterSelectAll[locale]}
+      </button>
+      <button type="button" class="filter-action" data-filter-action="clear">
+        {pageCopy.filterClearAll[locale]}
+      </button>
+      <button type="button" class="filter-action" data-filter-action="reset">
+        {pageCopy.filterReset[locale]}
+      </button>
+    </div>
+  </div>
+
+  <div class="framework-filter__list">
+    {
+      tools.map((tool) => (
+        <label class="framework-chip" data-filter-chip data-tool-id={tool.id}>
+          <input type="checkbox" value={tool.id} checked data-framework-toggle />
+          <span class="framework-chip__dot" style={`background:${tool.color}`}></span>
+          <span class="framework-chip__name">{tool.name}</span>
+        </label>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const storageKey = "claw-comparison-selected-tools";
+  const filterRoot = document.querySelector("[data-framework-filter]");
+  const toggles = Array.from(
+    document.querySelectorAll<HTMLInputElement>("[data-framework-toggle]"),
+  );
+  const chips = Array.from(document.querySelectorAll<HTMLElement>("[data-filter-chip]"));
+  const toolIds = toggles.map((toggle) => toggle.value);
+
+  const getSelected = (): string[] =>
+    toggles.filter((toggle) => toggle.checked).map((toggle) => toggle.value);
+
+  const setSelected = (selected: string[]): void => {
+    toggles.forEach((toggle) => {
+      toggle.checked = selected.includes(toggle.value);
+    });
+    applySelection(selected);
+  };
+
+  const applySelection = (selected: string[]): void => {
+    const normalized = selected.length ? selected : [];
+
+    chips.forEach((chip) => {
+      const isSelected = normalized.includes(chip.getAttribute("data-tool-id") || "");
+      chip.classList.toggle("is-active", isSelected);
+    });
+
+    document.querySelectorAll("[data-tool-id]").forEach((node) => {
+      const toolId = node.getAttribute("data-tool-id") || "";
+      const shouldShow = normalized.includes(toolId);
+      node.toggleAttribute("hidden", !shouldShow);
+      node.classList.toggle("is-hidden", !shouldShow);
+    });
+
+    localStorage.setItem(storageKey, JSON.stringify(normalized));
+  };
+
+  const saved = localStorage.getItem(storageKey);
+  const parsed: unknown = saved ? JSON.parse(saved) : null;
+  const initialSelection =
+    Array.isArray(parsed) && parsed.every((value: unknown) => typeof value === "string")
+      ? toolIds.filter((toolId) => parsed.includes(toolId))
+      : toolIds;
+
+  setSelected(initialSelection.length ? initialSelection : toolIds);
+
+  toggles.forEach((toggle) => {
+    toggle.addEventListener("change", () => {
+      applySelection(getSelected());
+    });
+  });
+
+  filterRoot?.querySelectorAll<HTMLButtonElement>("[data-filter-action]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const action = button.getAttribute("data-filter-action");
+
+      if (action === "clear") {
+        setSelected([]);
+        return;
+      }
+
+      setSelected(toolIds);
+    });
+  });
+</script>
