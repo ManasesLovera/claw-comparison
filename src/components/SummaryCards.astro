@@ -1,0 +1,29 @@
+---
+import { summaryCards, tools, type Locale } from "../data/comparison";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section class="summary-grid">
+  {
+    summaryCards.map((card) => {
+      const tool = tools.find((item) => item.id === card.toolId);
+
+      if (!tool) {
+        return null;
+      }
+
+      return (
+        <article class="summary-card" style={`--tool-color:${tool.color}`}>
+          <p class="summary-card__badge">{card.badge[locale]}</p>
+          <h2>{tool.name}</h2>
+          <p class="summary-card__body">{card.description[locale]}</p>
+        </article>
+      );
+    })
+  }
+</section>

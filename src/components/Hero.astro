@@ -1,0 +1,16 @@
+---
+import type { Locale } from "../data/comparison";
+import { pageCopy } from "../data/comparison";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section class="hero">
+  <p class="hero__eyebrow">{pageCopy.eyebrow[locale]}</p>
+  <h1>{pageCopy.title[locale]}</h1>
+  <p class="hero__summary">{pageCopy.subtitle[locale]}</p>
+</section>

@@ -1,0 +1,21 @@
+---
+import { tools, type Locale } from "../data/comparison";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section class="legend">
+  {
+    tools.map((tool) => (
+      <div class="legend__item">
+        <span class="legend__dot" style={`background:${tool.color}`}></span>
+        <span class="legend__name">{tool.name}</span>
+        <span class="legend__lang">{tool.legendLanguage[locale]}</span>
+      </div>
+    ))
+  }
+</section>

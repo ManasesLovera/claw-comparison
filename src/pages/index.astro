@@ -1,0 +1,23 @@
+---
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting…</title>
+    <noscript>
+      <meta http-equiv="refresh" content="0;url=/es/" />
+    </noscript>
+  </head>
+  <body>
+    <script>
+      const savedLocale = localStorage.getItem("claw-comparison-locale");
+      const browserLocale = navigator.language?.toLowerCase().startsWith("en") ? "en" : "es";
+      const nextLocale = savedLocale === "en" || savedLocale === "es" ? savedLocale : browserLocale;
+      window.location.replace(`/${nextLocale}/`);
+    </script>
+    <p><a href="/es/">Continue to the comparison</a></p>
+  </body>
+</html>

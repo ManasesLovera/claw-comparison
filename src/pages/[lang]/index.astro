@@ -1,0 +1,25 @@
+---
+import ComparisonPage from "../../components/ComparisonPage.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { pageCopy, type Locale } from "../../data/comparison";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "es" } }, { params: { lang: "en" } }];
+}
+
+const langParam = Astro.params.lang;
+
+if (langParam !== "es" && langParam !== "en") {
+  throw new Error(`Unsupported locale: ${langParam}`);
+}
+
+const locale = langParam as Locale;
+---
+
+<BaseLayout
+  lang={locale}
+  title={pageCopy.title[locale]}
+  description={pageCopy.subtitle[locale]}
+>
+  <ComparisonPage locale={locale} />
+</BaseLayout>

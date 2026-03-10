@@ -1,0 +1,23 @@
+{
+  "name": "claw-comparison",
+  "version": "1.0.0",
+  "description": "Technical comparison site for the Claw ecosystem, migrating from a static page to Astro.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "dependencies": {
+    "astro": "^5.18.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

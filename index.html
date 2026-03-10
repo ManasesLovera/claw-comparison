@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecosistema *Claw — Comparación Técnica 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ── Dark theme (default) ── */
+  :root {
+    --bg: #090c10;
+    --surface: #0f1318;
+    --surface2: #151b22;
+    --border: #1e2730;
+    --text: #c9d4e0;
+    --muted: #5a6a7a;
+    --accent: #00b8d4;
+    --accent2: #ff6b35;
+    --green: #39ff87;
+    --yellow: #ffd93d;
+    --red: #ff4444;
+    --purple: #b87fff;
+    --openclaw: #ff6b35;
+    --zeroclaw: #39ff87;
+    --picoclaw: #00e5ff;
+    --nanoclaw: #b87fff;
+    --nanobot: #ffd93d;
+    --ironclaw: #ff4444;
+    --tinyclaw: #ff9de2;
+    --nullclaw: #7efff5;
+    --mimiclaw: #c8ff67;
+    --zeptoclaw: #ffaa33;
+    --hover-row: rgba(255,255,255,0.025);
+    --hover-first: #1a2028;
+    --h1-from: #ffffff;
+  }
+
+  /* ── Light theme ── */
+  body.light {
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --surface2: #e8edf3;
+    --border: #cdd5df;
+    --text: #1a2332;
+    --muted: #6b7e94;
+    --accent: #0077a8;
+    --accent2: #d95a20;
+    --green: #1a8a4a;
+    --yellow: #b07d00;
+    --red: #c0392b;
+    --purple: #7c3aed;
+    --openclaw: #d95a20;
+    --zeroclaw: #1a8a4a;
+    --picoclaw: #0077a8;
+    --nanoclaw: #7c3aed;
+    --nanobot: #b07d00;
+    --ironclaw: #c0392b;
+    --tinyclaw: #c2185b;
+    --nullclaw: #00838f;
+    --mimiclaw: #5a7a00;
+    --zeptoclaw: #e65100;
+    --hover-row: rgba(0,0,0,0.03);
+    --hover-first: #dde4ee;
+    --h1-from: #0d1f33;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper { position: relative; z-index: 1; max-width: 1700px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* Header */
+  header { margin-bottom: 48px; }
+  .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--accent); }
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    background: linear-gradient(135deg, var(--h1-from) 0%, var(--accent) 50%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+  .subtitle {
+    font-family: 'Space Mono', monospace;
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 700px;
+    line-height: 1.7;
+  }
+
+  /* Filter bar */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+    align-items: center;
+  }
+  .filter-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-right: 4px;
+  }
+  .filter-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,229,255,0.06);
+  }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-bottom: 28px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+  }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .legend-name { color: var(--text); font-weight: 700; }
+  .legend-lang { color: var(--muted); }
+
+  /* Table container */
+  .table-outer {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 0 80px rgba(0,229,255,0.04), 0 40px 80px rgba(0,0,0,0.6);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 1400px;
+  }
+
+  /* Sticky first column */
+  td:first-child, th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--surface);
+  }
+  th:first-child { background: var(--surface2); }
+
+  thead th {
+    background: var(--surface2);
+    padding: 14px 16px;
+    text-align: left;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    font-weight: 400;
+  }
+  thead th.section-header {
+    color: var(--accent);
+    border-left: 2px solid var(--accent);
+    padding-left: 14px;
+  }
+
+  tr { transition: background 0.1s; }
+  tr:hover td { background: var(--hover-row); }
+  tr:hover td:first-child { background: var(--hover-first); }
+
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* Category rows */
+  .cat-row td {
+    background: var(--surface2) !important;
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-top: 1px solid var(--border);
+    font-weight: 700;
+  }
+
+  /* Feature name cell */
+  .feat-name {
+    font-weight: 600;
+    color: #e0eaf5;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .feat-desc {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+    font-weight: 400;
+  }
+
+  /* Status badges */
+  .yes {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--green);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .yes::before { content: '✓'; font-size: 13px; }
+
+  .no {
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+  }
+  .no::before { content: '—'; margin-right: 4px; }
+
+  .partial {
+    color: var(--yellow);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+  }
+  .partial::before { content: '◐'; margin-right: 5px; }
+
+  .val {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .val.highlight { color: var(--green); font-weight: 700; }
+  .val.warning { color: var(--yellow); }
+  .val.danger { color: var(--red); }
+
+  .tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin: 2px 2px 2px 0;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+
+  /* Tool name headers in first row */
+  .tool-header {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .tool-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .tool-lang {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    display: block;
+    margin-top: 2px;
+    font-weight: 400;
+  }
+  .tool-stars {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    display: block;
+    color: var(--yellow);
+  }
+
+  /* Scrollbar */
+  .table-outer::-webkit-scrollbar { height: 6px; }
+  .table-outer::-webkit-scrollbar-track { background: var(--bg); }
+  .table-outer::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  .table-outer::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  /* Summary cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { transform: translateY(-2px); }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .card-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .card p {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── Smooth theme transition ── */
+  body, td, th, .legend, .card, .table-outer, .filter-btn {
+    transition: background 0.25s, color 0.2s, border-color 0.2s;
+  }
+
+  /* feat-name needs to adapt to theme */
+  .feat-name { color: var(--text); }
+  body.light .feat-name { color: #0d1f33; }
+
+  /* ── Top control bar ── */
+  .control-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .ctrl-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.18s;
+  }
+  .ctrl-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .ctrl-btn.active {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  .ctrl-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--border);
+  }
+
+  /* ── Author footer ── */
+  .author-footer {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .author-name {
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .author-footer::before, .author-footer::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 48px;
+    background: var(--border);
+  }
+
+  footer {
+    margin-top: 64px;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Light mode table shadow */
+  body.light .table-outer {
+    box-shadow: 0 0 40px rgba(0,119,168,0.06), 0 20px 40px rgba(0,0,0,0.08);
+  }
+  body.light .cat-row td {
+    background: #dde4ee !important;
+  }
+  body.light tr:hover td:first-child { background: var(--hover-first); }
+
+</style>
+</head>
+<body class="light">
+<div class="wrapper">
+
+  <!-- Control bar: theme + language toggles -->
+  <div class="control-bar">
+    <!-- Language toggle -->
+    <button class="ctrl-btn active" id="btn-es" onclick="setLang('es')">🇪🇸 <span>Español</span></button>
+    <button class="ctrl-btn" id="btn-en" onclick="setLang('en')">🇺🇸 <span>English</span></button>
+    <div class="ctrl-divider"></div>
+    <!-- Theme toggle -->
+    <button class="ctrl-btn" id="btn-dark" onclick="setTheme('dark')">🌙 <span data-es="Oscuro" data-en="Dark">Oscuro</span></button>
+    <button class="ctrl-btn active" id="btn-light" onclick="setTheme('light')">☀️ <span data-es="Claro" data-en="Light">Claro</span></button>
+  </div>
+
+  <header>
+    <div class="eyebrow" data-es="Comparación Técnica · Marzo 2026" data-en="Technical Comparison · March 2026">Comparación Técnica · Marzo 2026</div>
+    <h1 data-es="El Ecosistema *Claw" data-en="The *Claw Ecosystem">El Ecosistema *Claw</h1>
+    <p class="subtitle" data-es="Comparación exhaustiva de 9 frameworks de agentes de IA personal: mensajería, memoria, herramientas de sistema, modelos soportados, seguridad y recursos de hardware." data-en="Comprehensive comparison of 9 personal AI agent frameworks: messaging platforms, memory systems, system tools, supported models, security, and hardware requirements.">
+      Comparación exhaustiva de 9 frameworks de agentes de IA personal: mensajería, memoria, herramientas de sistema, modelos soportados, seguridad y recursos de hardware.
+    </p>
+  </header>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--openclaw)"></div><span class="legend-name">OpenClaw</span><span class="legend-lang">TypeScript</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--zeroclaw)"></div><span class="legend-name">ZeroClaw</span><span class="legend-lang">Rust</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--picoclaw)"></div><span class="legend-name">PicoClaw</span><span class="legend-lang">Go</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--nanoclaw)"></div><span class="legend-name">NanoClaw</span><span class="legend-lang">TypeScript</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--nanobot)"></div><span class="legend-name">Nanobot</span><span class="legend-lang">Python</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--ironclaw)"></div><span class="legend-name">IronClaw</span><span class="legend-lang">Rust</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--tinyclaw)"></div><span class="legend-name">TinyClaw</span><span class="legend-lang">Multi</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--nullclaw)"></div><span class="legend-name">NullClaw</span><span class="legend-lang">Zig</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--mimiclaw)"></div><span class="legend-name">MimiClaw</span><span class="legend-lang">C</span></div>
+  </div>
+
+  <div class="table-outer">
+    <table id="mainTable">
+      <thead>
+        <tr>
+          <th style="min-width:200px">Feature / Categoría</th>
+          <th style="min-width:150px"><div class="tool-header"><div class="tool-dot" style="background:var(--openclaw)"></div>OpenClaw</div><span class="tool-lang">TypeScript / Node.js</span><span class="tool-stars">★ 186K+</span></th>
+          <th style="min-width:140px"><div class="tool-header"><div class="tool-dot" style="background:var(--zeroclaw)"></div>ZeroClaw</div><span class="tool-lang">Rust</span><span class="tool-stars">★ 16K</span></th>
+          <th style="min-width:140px"><div class="tool-header"><div class="tool-dot" style="background:var(--picoclaw)"></div>PicoClaw</div><span class="tool-lang">Go</span><span class="tool-stars">★ 17K</span></th>
+          <th style="min-width:140px"><div class="tool-header"><div class="tool-dot" style="background:var(--nanoclaw)"></div>NanoClaw</div><span class="tool-lang">TypeScript ~700 líneas</span><span class="tool-stars">★ 10K</span></th>
+          <th style="min-width:140px"><div class="tool-header"><div class="tool-dot" style="background:var(--nanobot)"></div>Nanobot</div><span class="tool-lang">Python ~4K líneas</span><span class="tool-stars">★ 26.8K</span></th>
+          <th style="min-width:140px"><div class="tool-header"><div class="tool-dot" style="background:var(--ironclaw)"></div>IronClaw</div><span class="tool-lang">Rust</span><span class="tool-stars">★ 2.7K</span></th>
+          <th style="min-width:150px"><div class="tool-header"><div class="tool-dot" style="background:var(--tinyclaw)"></div>TinyClaw</div><span class="tool-lang">Multi-lang</span><span class="tool-stars">★ — (hosted)</span></th>
+          <th style="min-width:130px"><div class="tool-header"><div class="tool-dot" style="background:var(--nullclaw)"></div>NullClaw</div><span class="tool-lang">Zig</span><span class="tool-stars">★ 2.6K</span></th>
+          <th style="min-width:140px"><div class="tool-header"><div class="tool-dot" style="background:var(--mimiclaw)"></div>MimiClaw</div><span class="tool-lang">C (bare metal)</span><span class="tool-stars">★ 2.8K</span></th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- INFORMACIÓN GENERAL -->
+        <tr class="cat-row"><td colspan="10">▸ Información General</td></tr>
+        <tr>
+          <td><div class="feat-name">Propósito principal</div></td>
+          <td><span class="val">Asistente personal completo 24/7</span></td>
+          <td><span class="val">Reimplementación eficiente y segura</span></td>
+          <td><span class="val">Agente en hardware embebido ($10 boards)</span></td>
+          <td><span class="val">Seguridad via contenedores</span></td>
+          <td><span class="val">Legibilidad / aprendizaje</span></td>
+          <td><span class="val">Seguridad máxima (TEE + WASM)</span></td>
+          <td><span class="val">Orquestación multi-agente</span></td>
+          <td><span class="val">Binario mínimo absoluto</span></td>
+          <td><span class="val">Agente en microcontrolador $5</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Líneas de código</div><div class="feat-desc">tamaño del codebase</div></td>
+          <td><span class="val danger">~430,000</span></td>
+          <td><span class="val">~20,000 (Rust)</span></td>
+          <td><span class="val highlight">~8,000</span></td>
+          <td><span class="val highlight">~700</span></td>
+          <td><span class="val">~4,000</span></td>
+          <td><span class="val">~25,000</span></td>
+          <td><span class="val">N/D</span></td>
+          <td><span class="val highlight">~5,000</span></td>
+          <td><span class="val highlight">~25,000 (~25KB app)</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Licencia</div></td>
+          <td><span class="tag" style="color:var(--green);border-color:var(--green)">MIT</span></td>
+          <td><span class="tag" style="color:var(--green);border-color:var(--green)">MIT</span></td>
+          <td><span class="tag" style="color:var(--green);border-color:var(--green)">Open Source</span></td>
+          <td><span class="tag" style="color:var(--green);border-color:var(--green)">MIT</span></td>
+          <td><span class="tag" style="color:var(--green);border-color:var(--green)">MIT</span></td>
+          <td><span class="tag" style="color:var(--green);border-color:var(--green)">Open Source</span></td>
+          <td><span class="tag" style="color:var(--yellow);border-color:var(--yellow)">Hosted $29.99/mo</span></td>
+          <td><span class="tag" style="color:var(--green);border-color:var(--green)">Open Source</span></td>
+          <td><span class="tag" style="color:var(--green);border-color:var(--green)">Open Source</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Autodescripción</div></td>
+          <td><span class="val">"Agent runtime + message router"</span></td>
+          <td><span class="val">"OpenClaw, reescrito en Rust"</span></td>
+          <td><span class="val">"AI en hardware de $10"</span></td>
+          <td><span class="val">"OpenClaw con seguridad real"</span></td>
+          <td><span class="val">"OpenClaw en 4K líneas de Python"</span></td>
+          <td><span class="val">"Agente memory-safe + WASM sandbox"</span></td>
+          <td><span class="val">"Multi-agente como equipo"</span></td>
+          <td><span class="val">"El binario más pequeño"</span></td>
+          <td><span class="val">"AI en ESP32 de $5"</span></td>
+        </tr>
+
+        <!-- RECURSOS DE HARDWARE -->
+        <tr class="cat-row"><td colspan="10">▸ Recursos de Hardware</td></tr>
+        <tr>
+          <td><div class="feat-name">RAM en uso</div><div class="feat-desc">operación normal</div></td>
+          <td><span class="val danger">~1.5 GB</span></td>
+          <td><span class="val highlight">~7.8 MB</span></td>
+          <td><span class="val highlight">&lt; 10 MB</span></td>
+          <td><span class="val">~50–100 MB</span></td>
+          <td><span class="val warning">~100 MB+</span></td>
+          <td><span class="val">estándar (~100MB)</span></td>
+          <td><span class="val">estándar (cloud)</span></td>
+          <td><span class="val highlight">~1 MB</span></td>
+          <td><span class="val highlight">&lt; 512 KB</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Tamaño del binario</div></td>
+          <td><span class="val danger">28 MB+ (+ Node.js 390MB)</span></td>
+          <td><span class="val highlight">3.4 MB</span></td>
+          <td><span class="val highlight">~5 MB estático</span></td>
+          <td><span class="val">— (requires Node/Docker)</span></td>
+          <td><span class="val">— (requires Python)</span></td>
+          <td><span class="val">~15 MB</span></td>
+          <td><span class="val">cloud</span></td>
+          <td><span class="val highlight">678 KB</span></td>
+          <td><span class="val highlight">888 KiB firmware total</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Tiempo de inicio (startup)</div></td>
+          <td><span class="val danger">~6 segundos</span></td>
+          <td><span class="val highlight">&lt; 10 ms</span></td>
+          <td><span class="val highlight">&lt; 1 segundo</span></td>
+          <td><span class="val">varios segundos</span></td>
+          <td><span class="val">varios segundos</span></td>
+          <td><span class="val">~2–3 seg</span></td>
+          <td><span class="val">cloud instantáneo</span></td>
+          <td><span class="val highlight">&lt; 2 ms</span></td>
+          <td><span class="val highlight">&lt; 1 segundo</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Hardware mínimo recomendado</div></td>
+          <td><span class="val danger">2 GB RAM, CPU moderno</span></td>
+          <td><span class="val highlight">8 MB RAM, cualquier CPU</span></td>
+          <td><span class="val highlight">Board RISC-V $10</span></td>
+          <td><span class="val">Docker, 1–2 GB RAM</span></td>
+          <td><span class="val">Raspberry Pi, 512 MB</span></td>
+          <td><span class="val">1 GB RAM, Linux/Mac</span></td>
+          <td><span class="val">Cualquier (cloud)</span></td>
+          <td><span class="val highlight">VPS $3/mo, 512 MB</span></td>
+          <td><span class="val highlight">ESP32-S3 ($5)</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">¿Corre en IoT / embebido?</div></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">Parcial (edge Linux)</span></td>
+          <td><span class="yes">Sí (RISC-V, $10)</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">Parcial (RPi)</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Sí ($5 hardware)</span></td>
+          <td><span class="yes">Sí (ESP32 $5)</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Costo VPS mínimo</div></td>
+          <td><span class="val danger">$12–24/mes (2 GB RAM)</span></td>
+          <td><span class="val highlight">$3/mes (512 MB)</span></td>
+          <td><span class="val highlight">$0 (hardware propio)</span></td>
+          <td><span class="val">$6/mes (Docker)</span></td>
+          <td><span class="val">$4/mes (512 MB)</span></td>
+          <td><span class="val">$6/mes</span></td>
+          <td><span class="val">$29.99/mes (hosted)</span></td>
+          <td><span class="val highlight">$3/mes</span></td>
+          <td><span class="val highlight">$5 hardware (1x)</span></td>
+        </tr>
+
+        <!-- PLATAFORMAS DE MENSAJERÍA -->
+        <tr class="cat-row"><td colspan="10">▸ Plataformas de Mensajería</td></tr>
+        <tr>
+          <td><div class="feat-name">Telegram</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">WhatsApp</div></td>
+          <td><span class="yes">vía Baileys</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial">Limitado</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial">Limitado</span></td>
+          <td><span class="partial">Limitado</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Discord</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Slack</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Signal</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">iMessage</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial">Experimental</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Microsoft Teams</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial">Experimental</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Google Chat</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Matrix / Element</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Zalo / LINE / WeChat</div></td>
+          <td><span class="partial">vía skills</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">DingTalk, QQ</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Email (SMTP / Gmail API)</div></td>
+          <td><span class="yes">vía skills</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Total canales aprox.</div></td>
+          <td><span class="val highlight">50+</span></td>
+          <td><span class="val">20+</span></td>
+          <td><span class="val warning">3–4</span></td>
+          <td><span class="val">5+</span></td>
+          <td><span class="val warning">2–3</span></td>
+          <td><span class="val warning">3–4</span></td>
+          <td><span class="val">3</span></td>
+          <td><span class="val">22+</span></td>
+          <td><span class="val warning">1 (Telegram)</span></td>
+        </tr>
+
+        <!-- MODELOS DE IA -->
+        <tr class="cat-row"><td colspan="10">▸ Modelos de IA Soportados</td></tr>
+        <tr>
+          <td><div class="feat-name">Claude (Anthropic)</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes">SDK nativo</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">GPT-4 / OpenAI</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Gemini (Google)</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Modelos locales vía Ollama</div></td>
+          <td><span class="yes">vía skill</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No (solo cloud)</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">OpenRouter / LiteLLM</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial"></span></td>
+          <td><span class="partial"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial"></span></td>
+          <td><span class="no"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no"></span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Agnostic (BYOK)</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No (modelo fijo)</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+        </tr>
+
+        <!-- SISTEMA DE MEMORIA -->
+        <tr class="cat-row"><td colspan="10">▸ Sistema de Memoria</td></tr>
+        <tr>
+          <td><div class="feat-name">Memoria a corto plazo</div><div class="feat-desc">sesión activa</div></td>
+          <td><span class="yes">Logs Markdown diarios</span></td>
+          <td><span class="yes">SQLite + embeddings</span></td>
+          <td><span class="yes">En memoria Go</span></td>
+          <td><span class="yes">Por contenedor aislado</span></td>
+          <td><span class="yes">JSON files</span></td>
+          <td><span class="yes">Encrypted store</span></td>
+          <td><span class="yes">Por sesión de agente</span></td>
+          <td><span class="yes">En memoria Zig</span></td>
+          <td><span class="partial">Flash del ESP32</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Memoria a largo plazo</div><div class="feat-desc">persiste entre sesiones</div></td>
+          <td><span class="yes">MEMORY.md + SOUL.md</span></td>
+          <td><span class="yes">PostgreSQL opcional</span></td>
+          <td><span class="partial">Limitada (archivos)</span></td>
+          <td><span class="yes">CLAUDE.md por grupo</span></td>
+          <td><span class="yes">Archivos Markdown</span></td>
+          <td><span class="yes">Vault encriptado</span></td>
+          <td><span class="yes">Persistente (cloud)</span></td>
+          <td><span class="partial">Archivos planos</span></td>
+          <td><span class="partial">Flash limitada</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Búsqueda vectorial / semántica</div></td>
+          <td><span class="partial">vía skill memU</span></td>
+          <td><span class="yes">Híbrido vector + full-text</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">Cloud-managed</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">MEMORY.md / archivos humanos</div><div class="feat-desc">editables a mano</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="yes">CLAUDE.md</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Memoria aislada por usuario/grupo</div></td>
+          <td><span class="partial">Compartida por defecto</span></td>
+          <td><span class="yes">Workspace-scoped</span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="yes">Aislada por contenedor</span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="yes">Vault por agente</span></td>
+          <td><span class="yes">Cada agente separado</span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+
+        <!-- HERRAMIENTAS DE SISTEMA -->
+        <tr class="cat-row"><td colspan="10">▸ Herramientas de Sistema (Tools)</td></tr>
+        <tr>
+          <td><div class="feat-name">Ejecución de shell / bash</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes">Con allowlist</span></td>
+          <td><span class="partial">Comandos específicos</span></td>
+          <td><span class="yes">En sandbox Docker</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes">Sandbox WASM</span></td>
+          <td><span class="no">No (cloud)</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">GPIO solo</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Lectura / escritura de archivos</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes">Workspace-scoped</span></td>
+          <td><span class="partial">Limitada</span></td>
+          <td><span class="yes">Por contenedor</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes">Encriptado</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">Solo flash interna</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Browser automation (CDP/Chrome)</div></td>
+          <td><span class="yes">Chrome vía CDP</span></td>
+          <td><span class="partial">En desarrollo</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">vía Claude Code</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Web scraping</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Control de pantalla / screenshot</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Cron jobs / heartbeats</div><div class="feat-desc">tareas programadas</div></td>
+          <td><span class="yes">Heartbeat.md</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes">Básico</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes">Cloud scheduler</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes">Timer hardware</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Webhooks entrantes</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial">Limitado</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Control GPIO / hardware físico</div></td>
+          <td><span class="partial">vía skills</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Nativo (Sipeed boards)</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">vía Python libs</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Arduino soporte</span></td>
+          <td><span class="yes">GPIO nativo ESP32</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Entrada de voz (STT)</div></td>
+          <td><span class="yes">vía plugin</span></td>
+          <td><span class="partial">En desarrollo</span></td>
+          <td><span class="yes">Nativo</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Generación de imagen / video</div></td>
+          <td><span class="yes">vía skills</span></td>
+          <td><span class="partial">vía plugins</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">vía Claude</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Vision / análisis de imágenes</div></td>
+          <td><span class="yes">Screenshots CDP</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="yes">vía Claude</span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+
+        <!-- MULTI-AGENTE -->
+        <tr class="cat-row"><td colspan="10">▸ Capacidades Multi-Agente</td></tr>
+        <tr>
+          <td><div class="feat-name">Spawn de sub-agentes</div><div class="feat-desc">crear agentes hijos</div></td>
+          <td><span class="yes">sessions_spawn tool</span></td>
+          <td><span class="partial">Experimental</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Agent Swarms</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="yes">Nativo (core feature)</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Orquestación de equipos</div><div class="feat-desc">roles y handoffs</div></td>
+          <td><span class="partial">vía skill</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Roles definidos</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Dashboard en vivo</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Agentes en paralelo</div></td>
+          <td><span class="partial">Limitado</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Core feature</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+
+        <!-- ECOSISTEMA DE SKILLS / PLUGINS -->
+        <tr class="cat-row"><td colspan="10">▸ Ecosistema de Skills / Plugins</td></tr>
+        <tr>
+          <td><div class="feat-name">Marketplace oficial</div></td>
+          <td><span class="yes">ClawHub (13,729 skills)</span></td>
+          <td><span class="partial">En desarrollo</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">Cloud integrations</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Skills en community (aprox.)</div></td>
+          <td><span class="val highlight">13,729 (ClawHub)</span></td>
+          <td><span class="val warning">~50</span></td>
+          <td><span class="val warning">~10</span></td>
+          <td><span class="val warning">~20</span></td>
+          <td><span class="val warning">~15</span></td>
+          <td><span class="val warning">~10</span></td>
+          <td><span class="val">Cloud-managed</span></td>
+          <td><span class="val warning">~20</span></td>
+          <td><span class="val warning">~5</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Auto-creación de skills</div><div class="feat-desc">el agente escribe sus propias skills</div></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial">Limitado</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">vía Claude Code</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Skills en WASM sandbox</div><div class="feat-desc">aisladas del sistema</div></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Docker per skill</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">WASM nativo</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+
+        <!-- INTEGRACIONES EXTERNAS -->
+        <tr class="cat-row"><td colspan="10">▸ Integraciones Externas (vía skills / built-in)</td></tr>
+        <tr>
+          <td><div class="feat-name">GitHub / GitLab</div></td>
+          <td><span class="yes">vía skills</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Notion / Trello / Jira</div></td>
+          <td><span class="yes">vía skills</span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Smart Home (Hue, etc.)</div></td>
+          <td><span class="yes">vía skills</span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="yes">Nativo</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">vía Python</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="yes">GPIO directo</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Google Calendar / Gmail</div></td>
+          <td><span class="yes">vía skills</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Llamadas de voz (hacer llamadas)</div></td>
+          <td><span class="yes">ClawFinger plugin</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Compras online (agentpay)</div></td>
+          <td><span class="yes">vía skill</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Google Ads / campañas</div></td>
+          <td><span class="yes">vía skill</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Registro de dominios (agentns)</div></td>
+          <td><span class="yes">vía skill</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+
+        <!-- SEGURIDAD -->
+        <tr class="cat-row"><td colspan="10">▸ Seguridad</td></tr>
+        <tr>
+          <td><div class="feat-name">Sandboxing de skills/plugins</div></td>
+          <td><span class="no">No (acceso total)</span></td>
+          <td><span class="yes">WASM sandbox</span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="yes">Docker por grupo</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">WASM + TEE</span></td>
+          <td><span class="partial">Cloud-managed</span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="partial">Bare metal aislado</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Credenciales encriptadas en reposo</div></td>
+          <td><span class="no">Plaintext en ~/.openclaw</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="yes">Por contenedor</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Vault encriptado</span></td>
+          <td><span class="yes">Cloud-managed</span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Binding a loopback (no internet expuesto)</div></td>
+          <td><span class="partial">Opt-in (riesgo default)</span></td>
+          <td><span class="yes">Default seguro</span></td>
+          <td><span class="yes">Default seguro</span></td>
+          <td><span class="yes">Docker network</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes">Cloud</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">CVEs públicos conocidos</div></td>
+          <td><span class="val danger">CVE-2026-25253 (CVSS 8.8)</span></td>
+          <td><span class="val highlight">Ninguno</span></td>
+          <td><span class="val highlight">Ninguno</span></td>
+          <td><span class="val highlight">Ninguno</span></td>
+          <td><span class="val highlight">Ninguno</span></td>
+          <td><span class="val highlight">Ninguno</span></td>
+          <td><span class="val">N/A (cloud)</span></td>
+          <td><span class="val highlight">Ninguno</span></td>
+          <td><span class="val highlight">Ninguno</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Suite de tests</div></td>
+          <td><span class="partial">Moderada</span></td>
+          <td><span class="yes">1,017 tests</span></td>
+          <td><span class="partial">Básica</span></td>
+          <td><span class="partial">Moderada</span></td>
+          <td><span class="partial">Básica</span></td>
+          <td><span class="yes">Extensa</span></td>
+          <td><span class="no">No público</span></td>
+          <td><span class="partial">Básica</span></td>
+          <td><span class="partial">Básica</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Defensa anti prompt-injection</div></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">Parcial</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Activa</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">Básica</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Audit logging</div></td>
+          <td><span class="yes">Logs Markdown</span></td>
+          <td><span class="yes">Hash-chained</span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="yes">Por contenedor</span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="yes">Completo</span></td>
+          <td><span class="yes">Cloud logs</span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+
+        <!-- DESARROLLO Y DX -->
+        <tr class="cat-row"><td colspan="10">▸ Developer Experience (DX)</td></tr>
+        <tr>
+          <td><div class="feat-name">Web UI / dashboard</div></td>
+          <td><span class="yes">http://127.0.0.1:59062</span></td>
+          <td><span class="partial">En desarrollo</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">Solo CLI</span></td>
+          <td><span class="no">Solo CLI</span></td>
+          <td><span class="no">Solo CLI</span></td>
+          <td><span class="yes">Dashboard en vivo</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">CLI completo</div></td>
+          <td><span class="yes">openclaw CLI</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="yes">pip-based</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="yes"></span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Companion app (menubar)</div></td>
+          <td><span class="yes">macOS 15+</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Onboarding wizard</div></td>
+          <td><span class="yes">Automatizado</span></td>
+          <td><span class="partial">Manual</span></td>
+          <td><span class="partial">Manual</span></td>
+          <td><span class="partial">Manual</span></td>
+          <td><span class="partial">pip install</span></td>
+          <td><span class="partial">Manual</span></td>
+          <td><span class="yes">2 minutos (hosted)</span></td>
+          <td><span class="partial">Manual</span></td>
+          <td><span class="no">Firmware flash</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Migración desde OpenClaw</div></td>
+          <td><span class="val">N/A</span></td>
+          <td><span class="yes">Tool integrado</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">Manual</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">1-click deploy (cloud)</div></td>
+          <td><span class="yes">DigitalOcean $24/mo</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Hosted $29.99/mo</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Documentación oficial</div></td>
+          <td><span class="yes">docs.openclaw.ai</span></td>
+          <td><span class="yes">Buena</span></td>
+          <td><span class="partial">Básica</span></td>
+          <td><span class="yes">Buena</span></td>
+          <td><span class="yes">Buena</span></td>
+          <td><span class="partial">Básica</span></td>
+          <td><span class="partial">Básica</span></td>
+          <td><span class="partial">Básica</span></td>
+          <td><span class="partial">Básica</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Scan de seguridad en skills (VirusTotal)</div></td>
+          <td><span class="yes">Partnership oficial</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">Docker scan</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No (WASM lo sustituye)</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+
+        <!-- WORKFLOW / AUTOMATIZACIÓN -->
+        <tr class="cat-row"><td colspan="10">▸ Workflows y Automatización</td></tr>
+        <tr>
+          <td><div class="feat-name">Motor de workflows (Lobster)</div></td>
+          <td><span class="yes">Plugin Lobster</span></td>
+          <td><span class="partial">En desarrollo</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="partial">vía Claude Code</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Core feature</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Acciones proactivas (sin solicitud)</div></td>
+          <td><span class="yes">Heartbeats</span></td>
+          <td><span class="yes">Cron</span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="yes">24/7</span></td>
+          <td><span class="partial">Básico</span></td>
+          <td><span class="yes">Timer hardware</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Red social para agentes (Moltbook)</div></td>
+          <td><span class="yes">vía skill</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+        <tr>
+          <td><div class="feat-name">Serverless / Cloudflare Workers</div></td>
+          <td><span class="yes">Moltworker ($35/mo)</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="yes">Cloud nativo</span></td>
+          <td><span class="no">No</span></td>
+          <td><span class="no">No</span></td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Summary cards -->
+  <div class="cards">
+    <div class="card" style="border-color:rgba(255,107,53,0.3)">
+      <div class="card::before" style="background:var(--openclaw)"></div>
+      <div class="card-badge" style="color:var(--openclaw)"><div class="legend-dot" style="background:var(--openclaw);width:8px;height:8px;border-radius:50%"></div>MEJOR PARA</div>
+      <h3 style="color:var(--openclaw)">OpenClaw</h3>
+      <p>Experiencia completa con hardware capaz (2+ GB RAM). El ecosistema de 13K+ skills es imbatible. Acepta la complejidad a cambio de funcionalidades.</p>
+    </div>
+    <div class="card" style="border-color:rgba(57,255,135,0.3)">
+      <div class="card-badge" style="color:var(--zeroclaw)"><div class="legend-dot" style="background:var(--zeroclaw);width:8px;height:8px;border-radius:50%"></div>MEJOR PARA</div>
+      <h3 style="color:var(--zeroclaw)">ZeroClaw</h3>
+      <p>Producción seria con recursos limitados. 194x menos RAM que OpenClaw, WASM sandbox, 1017 tests, migración directa. El mejor balance.</p>
+    </div>
+    <div class="card" style="border-color:rgba(0,229,255,0.3)">
+      <div class="card-badge" style="color:var(--picoclaw)"><div class="legend-dot" style="background:var(--picoclaw);width:8px;height:8px;border-radius:50%"></div>MEJOR PARA</div>
+      <h3 style="color:var(--picoclaw)">PicoClaw</h3>
+      <p>Hardware de $10. IoT, edge computing, boards RISC-V. Si el hardware es tu restricción principal, ningún otro compite.</p>
+    </div>
+    <div class="card" style="border-color:rgba(184,127,255,0.3)">
+      <div class="card-badge" style="color:var(--nanoclaw)"><div class="legend-dot" style="background:var(--nanoclaw);width:8px;height:8px;border-radius:50%"></div>MEJOR PARA</div>
+      <h3 style="color:var(--nanoclaw)">NanoClaw</h3>
+      <p>Seguridad máxima en datos sensibles. Cada grupo de chat tiene su propio contenedor Docker aislado. Usa Claude Code nativo.</p>
+    </div>
+    <div class="card" style="border-color:rgba(255,217,61,0.3)">
+      <div class="card-badge" style="color:var(--nanobot)"><div class="legend-dot" style="background:var(--nanobot);width:8px;height:8px;border-radius:50%"></div>MEJOR PARA</div>
+      <h3 style="color:var(--nanobot)">Nanobot</h3>
+      <p>Aprender cómo funcionan los agentes. 4,000 líneas de Python legible. Soporta modelos locales vía Ollama. Ideal para experimentar.</p>
+    </div>
+    <div class="card" style="border-color:rgba(255,68,68,0.3)">
+      <div class="card-badge" style="color:var(--ironclaw)"><div class="legend-dot" style="background:var(--ironclaw);width:8px;height:8px;border-radius:50%"></div>MEJOR PARA</div>
+      <h3 style="color:var(--ironclaw)">IronClaw</h3>
+      <p>Industrias reguladas (salud, finanzas). TEE + WASM + vault encriptado. La opción más robusta para datos ultra-sensibles.</p>
+    </div>
+    <div class="card" style="border-color:rgba(255,157,226,0.3)">
+      <div class="card-badge" style="color:var(--tinyclaw)"><div class="legend-dot" style="background:var(--tinyclaw);width:8px;height:8px;border-radius:50%"></div>MEJOR PARA</div>
+      <h3 style="color:var(--tinyclaw)">TinyClaw</h3>
+      <p>Flujos de trabajo multi-agente. El único diseñado para que múltiples agentes (programador + escritor + revisor) trabajen como equipo.</p>
+    </div>
+    <div class="card" style="border-color:rgba(126,255,245,0.3)">
+      <div class="card-badge" style="color:var(--nullclaw)"><div class="legend-dot" style="background:var(--nullclaw);width:8px;height:8px;border-radius:50%"></div>MEJOR PARA</div>
+      <h3 style="color:var(--nullclaw)">NullClaw</h3>
+      <p>Minimalismo absoluto. Binario de 678 KB en Zig, boot en 2ms, 1 MB RAM, 22+ proveedores. VPS de $3/mes más que suficiente.</p>
+    </div>
+    <div class="card" style="border-color:rgba(200,255,103,0.3)">
+      <div class="card-badge" style="color:var(--mimiclaw)"><div class="legend-dot" style="background:var(--mimiclaw);width:8px;height:8px;border-radius:50%"></div>MEJOR PARA</div>
+      <h3 style="color:var(--mimiclaw)">MimiClaw</h3>
+      <p>Hackers de hardware. Agente completo en ESP32-S3 de $5. Sin Linux, sin VPS, sin Node. Solo C puro y un cable USB.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p data-es="Datos compilados de fuentes públicas · Marzo 2026 · Ecosistema en evolución continua — verificar repositorios oficiales para cambios recientes"
+       data-en="Data compiled from public sources · March 2026 · Rapidly evolving ecosystem — verify official repositories for recent changes">
+      Datos compilados de fuentes públicas · Marzo 2026 · Ecosistema en evolución continua — verificar repositorios oficiales para cambios recientes
+    </p>
+    <p style="margin-top:8px" data-es="✓ = Soportado &nbsp;|&nbsp; ◐ = Parcial / experimental &nbsp;|&nbsp; — = No soportado"
+       data-en="✓ = Supported &nbsp;|&nbsp; ◐ = Partial / experimental &nbsp;|&nbsp; — = Not supported">
+      ✓ = Soportado &nbsp;|&nbsp; ◐ = Parcial / experimental &nbsp;|&nbsp; — = No soportado
+    </p>
+  </footer>
+
+  <div class="author-footer">
+    <span data-es="Hecho por" data-en="Made by">Hecho por</span>
+    <span class="author-name">Manasés Lovera</span>
+  </div>
+
+</div>
+<script>
+  // ── Language switching ──────────────────────────────────────────
+  // All translatable elements carry data-es and data-en attributes.
+  // setLang() walks every element that has those attributes and swaps
+  // the textContent (or innerHTML for elements with &nbsp; entities).
+
+  let currentLang = 'es';
+  let currentTheme = 'light';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+
+    // Swap all tagged elements
+    document.querySelectorAll('[data-es]').forEach(el => {
+      const val = el.getAttribute('data-' + lang);
+      if (val !== null) el.innerHTML = val;
+    });
+
+    // Update button states
+    document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+    // Re-apply theme button labels too (they're inside the tagged spans)
+    // already handled by data-es/data-en above
+  }
+
+  // ── Theme switching ─────────────────────────────────────────────
+  function setTheme(theme) {
+    currentTheme = theme;
+    document.body.classList.toggle('light', theme === 'light');
+
+    document.getElementById('btn-dark').classList.toggle('active', theme === 'dark');
+    document.getElementById('btn-light').classList.toggle('active', theme === 'light');
+  }
+</script>
+</body>
+</html>

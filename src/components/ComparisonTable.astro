@@ -1,0 +1,75 @@
+---
+import { categories, pageCopy, tools, type CellTone, type ComparisonCell, type Locale } from "../data/comparison";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const cellClass = (cell: ComparisonCell) => {
+  const classes = ["comparison-table__cell"];
+  classes.push(`is-${cell.kind}`);
+
+  if (cell.tone && cell.tone !== "default") {
+    classes.push(`tone-${cell.tone}`);
+  }
+
+  return classes.join(" ");
+};
+
+const toneClass = (tone?: CellTone) => (tone && tone !== "default" ? `tone-${tone}` : "");
+---
+
+<section class="table-shell">
+  <div class="table-shell__scroll">
+    <table class="comparison-table">
+      <caption>{pageCopy.tableCaption[locale]}</caption>
+      <thead>
+        <tr>
+          <th>{pageCopy.featureColumn[locale]}</th>
+          {
+            tools.map((tool) => (
+              <th>
+                <div class="tool-head">
+                  <span class="tool-head__dot" style={`background:${tool.color}`}></span>
+                  <span>{tool.name}</span>
+                </div>
+                <span class="tool-head__meta">{tool.headerLanguage[locale]}</span>
+                <span class="tool-head__meta">{tool.stars}</span>
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          categories.map((category) => (
+            <>
+              <tr class="category-row">
+                <td colspan={tools.length + 1}>{category.label[locale]}</td>
+              </tr>
+              {category.rows.map((row) => (
+                <tr>
+                  <td class="feature-col">
+                    <strong>{row.feature[locale]}</strong>
+                    {row.description ? <span>{row.description[locale]}</span> : null}
+                  </td>
+                  {row.cells.map((cell) => (
+                    <td>
+                      {cell.kind === "tag" ? (
+                        <span class={`comparison-tag ${toneClass(cell.tone)}`}>{cell.value[locale]}</span>
+                      ) : (
+                        <span class={cellClass(cell)}>{cell.value[locale]}</span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

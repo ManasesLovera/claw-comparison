@@ -1,0 +1,119 @@
+---
+import type { Locale } from "../data/comparison";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const copy = {
+  es: {
+    themeToggle: "Cambiar tema",
+    language: "Idioma",
+    spanish: "Español",
+    english: "English",
+  },
+  en: {
+    themeToggle: "Switch theme",
+    language: "Language",
+    spanish: "Español",
+    english: "English",
+  },
+} as const;
+
+const active = copy[locale];
+const localeHref = {
+  es: "/es/",
+  en: "/en/",
+} as const;
+---
+
+<div class="topbar" data-current-locale={locale}>
+  <div class="topbar__controls">
+    <details class="lang-menu" id="lang-menu">
+      <summary aria-label={active.language} title={active.language} aria-haspopup="menu">
+        <span aria-hidden="true">🌐</span>
+      </summary>
+      <div class="lang-menu__panel" role="menu">
+        <a
+          href={localeHref.es}
+          class:list={["lang-menu__item", locale === "es" && "is-active"]}
+          data-locale-link="es"
+          aria-current={locale === "es" ? "page" : undefined}
+          role="menuitem"
+        >
+          {active.spanish}
+        </a>
+        <a
+          href={localeHref.en}
+          class:list={["lang-menu__item", locale === "en" && "is-active"]}
+          data-locale-link="en"
+          aria-current={locale === "en" ? "page" : undefined}
+          role="menuitem"
+        >
+          {active.english}
+        </a>
+      </div>
+    </details>
+
+    <button
+      type="button"
+      class="theme-toggle"
+      id="theme-toggle"
+      aria-label={active.themeToggle}
+      title={active.themeToggle}
+    >
+      <span class="theme-toggle__icon" aria-hidden="true">☀️</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  const topbar = document.querySelector(".topbar");
+  const currentLocale = topbar?.getAttribute("data-current-locale") || "es";
+  const langMenu = document.getElementById("lang-menu");
+  const langSummary = langMenu?.querySelector("summary");
+  const themeToggle = document.getElementById("theme-toggle");
+  const root = document.body;
+  const icon = themeToggle?.querySelector(".theme-toggle__icon");
+  const storageKey = "claw-comparison-theme";
+  const localeStorageKey = "claw-comparison-locale";
+
+  const applyTheme = (theme) => {
+    root?.setAttribute("data-theme", theme);
+    if (icon) {
+      icon.textContent = theme === "light" ? "☀️" : "🌙";
+    }
+  };
+
+  localStorage.setItem(localeStorageKey, currentLocale);
+
+  const savedTheme = localStorage.getItem(storageKey) || "light";
+  applyTheme(savedTheme);
+
+  document.querySelectorAll("[data-locale-link]").forEach((link) => {
+    link.addEventListener("click", () => {
+      localStorage.setItem(localeStorageKey, link.getAttribute("data-locale-link") || "es");
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (langMenu && !langMenu.contains(event.target)) {
+      langMenu.open = false;
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && langMenu?.open) {
+      langMenu.open = false;
+      langSummary?.focus();
+    }
+  });
+
+  themeToggle?.addEventListener("click", () => {
+    const nextTheme = root?.getAttribute("data-theme") === "light" ? "dark" : "light";
+    localStorage.setItem(storageKey, nextTheme);
+    applyTheme(nextTheme);
+  });
+</script>
